@@ -23,34 +23,36 @@ const menu = [
 ];
 
 const Header = ({ isOpen, onClose }) => {
+  const isMobile = window.innerWidth < 1024;
+
   const handleClick = () => {
-    if (window.innerWidth < 1024) {
-      onClose();
-    }
+    if (isMobile) onClose();
   };
 
   return (
     <>
-      {isOpen && (
+      {/* OVERLAY – faqat mobile */}
+      {isOpen && isMobile && (
         <div
-          className="fixed inset-0 bg-gray-900/40 backdrop-blur-sm z-40 lg:hidden"
+          className="fixed inset-0 bg-black/40 backdrop-blur-sm z-40"
           onClick={onClose}
         />
       )}
 
       <aside
-        className={`fixed z-30 w-64 h-screen bg-white dark:bg-gray-900 border-r p-4 transition-all duration-300 ease-in-out ${
-          isOpen ? "left-0" : "-left-64 lg:left-0"
-        }`}
-        style={{ top: 0 }}
+        className={`
+          fixed top-0 left-0 z-50 h-screen w-64
+          bg-white dark:bg-gray-900 border-r p-4
+          transition-transform duration-300
+          ${isOpen ? "translate-x-0" : "-translate-x-full"}
+        `}
       >
         <h1 className="font-bold mb-8 text-gray-800 dark:text-gray-200">
           Admin CRM
         </h1>
 
-        <p className="font-semibold mb-4 text-gray-800 dark:text-gray-200">
-          Menu
-        </p>
+        <p className="font-semibold mb-4">Menu</p>
+
         <nav className="space-y-1">
           {menu.map((item) => (
             <NavLink
@@ -58,10 +60,11 @@ const Header = ({ isOpen, onClose }) => {
               to={item.path}
               onClick={handleClick}
               className={({ isActive }) =>
-                `flex items-center gap-4 px-4 py-3 rounded-xl text-gray-700 dark:text-gray-300 ${
+                `flex items-center gap-4 px-4 py-3 rounded-xl
+                ${
                   isActive
                     ? "border border-gray-400 font-semibold"
-                    : "hover:bg-gray-50 dark:hover:bg-gray-800"
+                    : "hover:bg-gray-100 dark:hover:bg-gray-800"
                 }`
               }
             >
@@ -71,20 +74,13 @@ const Header = ({ isOpen, onClose }) => {
           ))}
         </nav>
 
-        <p className="font-semibold mt-6 mb-2 text-gray-800 dark:text-gray-200">
-          Boshqalar
-        </p>
+        <p className="font-semibold mt-6 mb-2">Boshqalar</p>
+
         <nav className="space-y-1">
           <NavLink
             to="/sozlamalar"
             onClick={handleClick}
-            className={({ isActive }) =>
-              `flex items-center gap-3 px-4 py-3 rounded-xl border text-gray-700 dark:text-gray-300 ${
-                isActive
-                  ? "border-gray-400 font-medium"
-                  : "border-transparent hover:bg-gray-50 dark:hover:bg-gray-800"
-              }`
-            }
+            className="menu-link flex items-center gap-4 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-gray-800"
           >
             <IoSettingsOutline className="text-xl" />
             <span>Sozlamalar</span>
@@ -93,13 +89,7 @@ const Header = ({ isOpen, onClose }) => {
           <NavLink
             to="/profile"
             onClick={handleClick}
-            className={({ isActive }) =>
-              `flex items-center gap-3 px-4 py-3 rounded-xl border text-gray-700 dark:text-gray-300 ${
-                isActive
-                  ? "border-gray-400 font-medium"
-                  : "border-transparent hover:bg-gray-50 dark:hover:bg-gray-800"
-              }`
-            }
+            className="menu-link flex items-center gap-4 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-gray-800"
           >
             <CgProfile className="text-xl" />
             <span>Profile</span>
@@ -108,13 +98,7 @@ const Header = ({ isOpen, onClose }) => {
           <NavLink
             to="/chiqish"
             onClick={handleClick}
-            className={({ isActive }) =>
-              `flex items-center gap-3 px-4 py-3 rounded-xl border text-gray-700 dark:text-gray-300 ${
-                isActive
-                  ? "border-gray-400 font-medium"
-                  : "border-transparent hover:bg-gray-50 dark:hover:bg-gray-800"
-              }`
-            }
+            className="menu-link flex items-center gap-4 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-gray-800"
           >
             <RxExit className="text-xl" />
             <span>Chiqish</span>

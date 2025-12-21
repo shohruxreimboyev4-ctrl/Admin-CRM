@@ -3,12 +3,25 @@ import { useAuth } from "../context/AuthContext";
 import { FaRegEye, FaRegEyeSlash } from "react-icons/fa";
 import { IoSunnyOutline } from "react-icons/io5";
 
+import { useEffect } from "react";
+
 const Login = () => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const { login } = useAuth();
+
+  // Ensure any stored token/user is cleared when visiting the login page
+  // so the user must enter credentials to proceed.
+  useEffect(() => {
+    try {
+      localStorage.removeItem("authToken");
+      localStorage.removeItem("userData");
+    } catch (e) {
+      // ignore
+    }
+  }, []);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
