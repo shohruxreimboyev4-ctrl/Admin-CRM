@@ -35,7 +35,7 @@ export const TopBar = ({ toggleSidebar }) => {
   const showSecond = pathname !== "/asosiy" && pathname !== "/";
 
   return (
-    <header className="w-full bg-white dark:bg-gray-900 border-b">
+    <header className="w-full sticky top-0 z-50 bg-white dark:bg-gray-900 border-b">
       <div className="px-6 py-3 flex items-center justify-between">
         <div className="flex items-center gap-4">
           <button

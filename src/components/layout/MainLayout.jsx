@@ -10,7 +10,6 @@ const MainLayout = () => {
 
   return (
     <div className="min-h-screen flex overflow-hidden">
-      {/* Sidebar (fixed) - render header directly so it stays fixed to viewport */}
       <Header isOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} />
 
       <div className={`flex-1 flex flex-col transition-all duration-300 ${sidebarOpen ? 'ml-64' : 'ml-0'}`}>

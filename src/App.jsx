@@ -23,10 +23,8 @@ const App = () => {
     <AuthProvider>
       <ToastContainer />
       <Routes>
-        {/* Login sahifa */}
         <Route path="/login" element={<Login />} />
 
-        {/* Himoyalangan sahifalar */}
         <Route
           path="/"
           element={
@@ -49,7 +47,6 @@ const App = () => {
           <Route path="chiqish" element={<Chiqish />} />
         </Route>
 
-        {/* 404 */}
         <Route path="*" element={<Navigate to="/login" replace />} />
       </Routes>
     </AuthProvider>

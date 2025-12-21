@@ -25,7 +25,7 @@ const Payment = () => {
         <input value={form.usul} onChange={(e)=>setForm(f=>({...f, usul:e.target.value}))} placeholder="Usul" className="p-2 border rounded" />
         <input value={form.sana} onChange={(e)=>setForm(f=>({...f, sana:e.target.value}))} type="date" className="p-2 border rounded" />
         <div className="sm:col-span-6">
-          <button type="submit" className="px-4 py-2 bg-blue-600 text-white rounded">Saqlash</button>
+          <button type="submit" className="px-4 py-2 bg-blue-600 text-white rounded cursor-pointer hover:opacity-90">Saqlash</button>
         </div>
       </form>
 
@@ -48,7 +48,7 @@ const Payment = () => {
               </tr>
             )}
             {payments.map(p => (
-              <tr key={p.id} className="border-b">
+              <tr key={p.id} className="border-b hover:bg-gray-50 cursor-pointer">
                 <td className="p-4">{p.talaba || '-'}</td>
                 <td className="p-4">{p.guruh || '-'}</td>
                 <td className="p-4">{p.miqdor || '-'}</td>

@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { getCourses } from "../services/api";
+import api from "../services/api";
 
 const Kurslar = () => {
   const [courses, setCourses] = useState([]);
@@ -72,9 +73,9 @@ const Kurslar = () => {
               </div>
 
               <div className="mt-4 flex items-center gap-3">
-                <button className="px-4 py-2 rounded border">Edit</button>
-                <button className="px-4 py-2 rounded bg-red-500 text-white">O'chirish</button>
-                <button className="px-4 py-2 rounded bg-blue-500 text-white">Muzlatish</button>
+                <button onClick={() => handleEdit(c)} className="px-4 py-2 rounded border cursor-pointer hover:bg-gray-100">Edit</button>
+                <button onClick={() => handleDelete(c)} className="px-4 py-2 rounded bg-red-500 text-white cursor-pointer hover:opacity-90">O'chirish</button>
+                <button onClick={() => handleFreeze(c)} className="px-4 py-2 rounded bg-blue-500 text-white cursor-pointer hover:opacity-90">Muzlatish</button>
               </div>
             </div>
           );
@@ -83,5 +84,33 @@ const Kurslar = () => {
     </div>
   );
 };
+
+async function handleDelete(raw) {
+  if (!confirm("Kursni o'chirishni tasdiqlaysizmi?")) return;
+  try {
+    const id = raw.id || raw._id;
+    if (id) await api.delete(`/course/${id}`);
+    window.location.reload();
+  } catch (e) {
+    window.location.reload();
+  }
+}
+
+function handleEdit(raw) {
+  const id = raw.id || raw._id;
+  if (!id) return;
+  window.location.href = `/kurslar/${id}/edit`;
+}
+
+async function handleFreeze(raw) {
+  const id = raw.id || raw._id;
+  if (!id) return;
+  try {
+    await api.post(`/course/${id}/toggle-freeze`);
+    window.location.reload();
+  } catch (e) {
+    window.alert('Muzlatish amalga oshmadi');
+  }
+}
 
 export default Kurslar;

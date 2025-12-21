@@ -23,7 +23,6 @@ const menu = [
 ];
 
 const Header = ({ isOpen, onClose }) => {
-  // Mobile da bosilganda yopish
   const handleClick = () => {
     if (window.innerWidth < 1024) {
       onClose();
@@ -32,7 +31,6 @@ const Header = ({ isOpen, onClose }) => {
 
   return (
     <>
-      {/* Mobile Overlay */}
       {isOpen && (
         <div
           className="fixed inset-0 bg-gray-900/40 backdrop-blur-sm z-40 lg:hidden"
@@ -40,9 +38,8 @@ const Header = ({ isOpen, onClose }) => {
         />
       )}
 
-      {/* Sidebar */}
       <aside
-        className={`fixed z-50 w-64 h-screen bg-white dark:bg-gray-900 border-r p-4 transition-all duration-300 ease-in-out ${
+        className={`fixed z-30 w-64 h-screen bg-white dark:bg-gray-900 border-r p-4 transition-all duration-300 ease-in-out ${
           isOpen ? "left-0" : "-left-64 lg:left-0"
         }`}
         style={{ top: 0 }}
