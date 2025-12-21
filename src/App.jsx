@@ -4,7 +4,7 @@ import { AuthProvider } from "./context/AuthContext";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import ProtectedRoute from "./components/ProtectedRoute";
-import MainLayout from "./components/Layout/MainLayout";
+import MainLayouts from "./components/Layout/MainLayouts";
 import Login from "./pages/Login";
 import Asosiy from "./pages/Asosiy";
 import Menagerlar from "./pages/Menagerlar";
@@ -29,7 +29,7 @@ const App = () => {
           path="/"
           element={
             <ProtectedRoute>
-              <MainLayout />
+              <MainLayouts />
             </ProtectedRoute>
           }
         >

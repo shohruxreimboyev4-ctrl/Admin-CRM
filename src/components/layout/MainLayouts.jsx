@@ -3,7 +3,7 @@ import Header from "../Header";
 import { TopBar } from "../../pages/Asosiy";
 import { useState } from "react";
 
-const MainLayout = () => {
+const MainLayouts = () => {
   const [sidebarOpen, setSidebarOpen] = useState(true);
 
   const toggleSidebar = () => setSidebarOpen((prev) => !prev);
@@ -29,4 +29,4 @@ const MainLayout = () => {
   );
 };
 
-export default MainLayout;
+export default MainLayouts;
